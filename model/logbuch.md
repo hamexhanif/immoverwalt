@@ -48,3 +48,12 @@ Architekturentscheidungen dokumentieren Sie zusätzlich als ADR in `model/adr/`.
 **KI-Einsatz:** Claude für den Entwurf von `fachmodell.md`, `verhalten.md`, Regeln REGEL-15 bis 29 und Logbuch aus Code und VL 4 / UE 04. *(Gruppe: was geprüft, was korrigiert?)*
 **Offene Fragen:** F-11 bis F-17 in `log.md` (u. a. Entwurf verwerfen, Nachmieter während der Kündigungsfrist, Kaution-Obergrenze).
 **Artefakte:** `model/fachmodell.md`, `model/verhalten.md`, `model/regelkatalog.md`, `model/glossar.md`, `model/log.md`
+
+## 2026-12-12 – Regelkatalog: Bestand und Termine (Entwurf)
+
+**Was wir gemacht haben:** Routen (`debug:router`, 65 Routen) und Entitäten (`doctrine:mapping:info`, 18 Entitäten) mit `docs/legacy_funcs.md` abgeglichen; Regeln für Bestand und Termine aus dem Code rekonstruiert (REGEL-30 bis 39, Befund mit Fundstellen); Übersicht der Bereiche und Zuordnung Arbeitsblatt P1 (REGEL-11 / AF-V7 = REGEL-23 / AF-08) im Regelkatalog ergänzt.
+**Entscheidung:** – (Entscheidungen in REGEL-30 bis 39 sind nur Vorschläge, noch keine E-xx)
+**Verworfen:** -
+**KI-Einsatz:** Claude hat die Docker-Befehle ausgeführt, den Code gelesen und REGEL-30 bis 39 entworfen. *(Gruppe: Fundstellen nachprüfen, v. a. REGEL-33 Einheitsnummer nicht eindeutig – Datenbankabfrage – und REGEL-36 Gegenbeobachtung 3 in der laufenden Anwendung nachstellen; Vorschläge entscheiden und als E-xx in `log.md` eintragen.)*
+**Offene Fragen:** Eindeutige Einheitsnummer (betrifft ADR-010); Eigentümerwechsel; Folgen von »Verwaltung beendet«; Sperren einer vermieteten Einheit; Übergabetermin fest 10:00?
+**Artefakte:** `model/regelkatalog.md`

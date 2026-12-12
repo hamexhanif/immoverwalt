@@ -19,7 +19,10 @@ _Tick items off here and move finished work into `progress.md`. Phases: see `dev
 
 ## P1 – domain model
 
-- [ ] Add mapping note in `model/regelkatalog.md`: P1 worksheet »REGEL-11 / AF-V7« = our REGEL-23 / AF-08
+- [x] Add mapping note in `model/regelkatalog.md`: P1 worksheet »REGEL-11 / AF-V7« = our REGEL-23 / AF-08
+- [ ] Review REGEL-30 … REGEL-39 (Bestand, Termine; drafted 12.12. by Claude): check Fundstellen, decide the »Vorschlag« entries → E-xx in `model/log.md`
+- [ ] **Decide REGEL-33 first:** Einheitsnummer is not unique system-wide (»WE 03 links« ×4) → adjust ADR-010 before writing `mieteinheit.yaml`
+- [ ] Glossary: add Bestand/Termin terms used in REGEL-30…39 (Eigentümer, Eigentümernummer, Objekt, Objektnummer, Gebäude, Gebäudenummer, Einheitsnummer, Leerstand, Termin, Terminart) to `model/glossar.md`
 - [ ] Add findings N-01 … N-17 (`docs/legacy_funcs.md` §7) to `model/log.md`; check each one in the running legacy app
 - [ ] Bestand: `bestand.md` routes (LF-01…14), AF-11…14, glossary terms ⟡ → `model/glossar.md`, contexts
 - [ ] Meldungen/Aufgaben: routes (LF-32…48), AF-15…25, glossary ⟡, contexts

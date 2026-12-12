@@ -35,6 +35,20 @@ So zerlegt, lässt sich jede Regel später in einen Test übersetzen.
 **Stand:** Die Regeln der **Vermietung** (REGEL-01, REGEL-15 bis REGEL-29) sind im erweiterten Format.
 REGEL-02 bis REGEL-14 (Meldungen/Aufgaben, Übung 2) werden erweitert, sobald für Meldungen/Aufgaben die Schritte 1–6
 erledigt sind (Logbuch, offene Aufgaben).
+REGEL-30 bis REGEL-39 (**Bestand** und **Termine**, 12.12.2026) sind im erweiterten Format als Befund erfasst; die
+Felder »Entscheidung« sind dort meist noch **offen** (Vorschlag), weil die Leitfaden-Schritte 1–6 für Bestand noch fehlen.
+Die Anwendungsfälle AF-11 bis AF-14 und AF-25 sind Vorschläge aus `docs/legacy_funcs.md`.
+
+| Bereich | Regeln | Stand |
+|---|---|---|
+| Vermietung | REGEL-01, REGEL-15 … REGEL-29 | erweitert, entschieden |
+| Meldungen/Aufgaben | REGEL-02 … REGEL-14 | Grundformat (Übung 2) |
+| Bestand | REGEL-30 … REGEL-37 | erweitert, Entscheidung offen |
+| Termine | REGEL-38, REGEL-39 (dazu REGEL-28 Besichtigung) | erweitert, Entscheidung offen |
+| Abrechnung | – | optional, noch nicht erfasst (ADR-014) |
+
+**Zuordnung Arbeitsblatt P1:** »REGEL-11 / AF-V7« im Arbeitsblatt entspricht hier REGEL-23 / AF-08 (Kündigung) –
+nicht REGEL-11 dieses Katalogs (Meldung → in Bearbeitung).
 
 ## Übersicht Vermietung
 
@@ -59,6 +73,21 @@ erledigt sind (Logbuch, offene Aufgaben).
 
 »widersprüchlich → entschieden«: Das Altsystem ist widersprüchlich; für das Zielmodell ist entschieden (Feld
 »Entscheidung«). Die Entscheidung bleibt mit dem Fachbereich zu bestätigen.
+
+## Übersicht Bestand und Termine
+
+| Regel | Kurzform | Art | Anwendungsfall | Aggregat | Status |
+|---|---|---|---|---|---|
+| REGEL-30 | Eigentümernummer eindeutig | Nachbedingung, Invariante | AF-11 | Ablage | zu klären |
+| REGEL-31 | Objektnummer eindeutig | Nachbedingung, Invariante | AF-12 | Ablage | zu klären |
+| REGEL-32 | Gebäudenummer aus Objektnummer | Nachbedingung | AF-13 | Objekt | zu klären |
+| REGEL-33 | Einheitsnummer nur je Gebäude eindeutig | Invariante | AF-14 | Mieteinheit | widersprüchlich → **offen** |
+| REGEL-34 | Zuordnung Eigentümer → Objekt → Gebäude → Mieteinheit | Invariante | AF-12–AF-14 | Objekt; Mieteinheit | zu klären |
+| REGEL-35 | Zustand der Mieteinheit von Hand | Vorbedingung | AF-14 | Mieteinheit | widersprüchlich → teilweise entschieden |
+| REGEL-36 | Leerstandsquote | Nachbedingung | – (Ansicht) | Lesemodell | widersprüchlich → offen |
+| REGEL-37 | Eigentümer inaktiv / Verwaltung beendet ohne Folge | – | AF-11, AF-12 | Eigentümer; Objekt | zu klären |
+| REGEL-38 | Übergabetermin automatisch | Nachbedingung (über Ereignis) | AF-07–AF-09 | mehrere → Reaktion auf Ereignisse | widersprüchlich → offen |
+| REGEL-39 | Termin mit Art, Beginn und Bezug | Vorbedingung, Invariante | AF-25 | Termin | zu klären |
 
 ---
 
@@ -561,3 +590,211 @@ erledigt sind (Logbuch, offene Aufgaben).
 - **Status:** widersprüchlich
 - **Entscheidung:** Der Zustand ist kein Formularfeld mehr; eigene Befehle »Bewerbung erfassen« und »absagen« (E-25). E-04 (»Absage als Teil von AF-01«) wird damit für das Zielsystem überholt.
 - **Offene Frage:** F-05 – Was genau ist eine Bewerbung?
+
+---
+
+## REGEL-30
+
+- **Regel:** Jeder Eigentümer hat eine eindeutige Eigentümernummer im Format »EI-« und vier Ziffern.
+- **Bereich:** Bestand
+- **Anwendungsfall:** AF-11 Eigentümer pflegen *(Vorschlag aus `docs/legacy_funcs.md`, noch nicht in `anwendungsfaelle.md`)*
+- **Vorbedingung:** –
+- **Nachbedingung:** Beim Anlegen ist die Eigentümernummer vorbelegt mit »EI-« + (Anzahl vorhandener Eigentümer + 1), vierstellig mit führenden Nullen.
+- **Invariante:** Keine zwei Eigentümer haben dieselbe Eigentümernummer.
+- **Betroffene Objekte:** alle Eigentümer
+- **Aggregat:** keines – Aufgabe der Ablage (Nummernvergabe, wie REGEL-17)
+- **Fundstellen:**
+  - `src/Controller/OwnerController.php::new()` (Z. 32) – `sprintf('EI-%04d', count(...) + 1)`
+  - `src/Entity/Owner.php` (Z. 28) – `unique=true`; `migrations/Version20190301120000.php` (Z. 64) – eindeutiger Index
+- **Gegenbeobachtung:** Die Nummer ist nur ein Vorschlag im Formular (`src/Form/OwnerType.php`, Feld `ownerNumber`) und kann beim Anlegen und Bearbeiten von Hand geändert werden. Vergabe über die Anzahl wie bei REGEL-07 und REGEL-17 (N-01).
+- **Status:** zu klären
+- **Entscheidung:** offen – Vorschlag: wie REGEL-17 und ADR-010 (eindeutig, unveränderlich; Vergabe in der Ablage).
+- **Offene Frage:** Darf eine Eigentümernummer nachträglich geändert werden?
+
+---
+
+## REGEL-31
+
+- **Regel:** Jedes Objekt hat eine eindeutige Objektnummer im Format »OB-« und vier Ziffern.
+- **Bereich:** Bestand
+- **Anwendungsfall:** AF-12 Objekt anlegen/pflegen *(Vorschlag)*
+- **Vorbedingung:** –
+- **Nachbedingung:** Beim Anlegen ist die Objektnummer vorbelegt mit »OB-« + (Anzahl vorhandener Objekte + 101), vierstellig.
+- **Invariante:** Keine zwei Objekte haben dieselbe Objektnummer.
+- **Betroffene Objekte:** alle Objekte
+- **Aggregat:** keines – Aufgabe der Ablage
+- **Fundstellen:**
+  - `src/Service/PropertyService.php::nextPropertyNumber()` (Z. 20)
+  - `src/Controller/PropertyController.php::new()` (Z. 38)
+  - `src/Entity/Property.php` (Z. 25) – `unique=true`; Migration (Z. 69)
+- **Gegenbeobachtung:** Wie REGEL-30: im Formular änderbar (`PropertyType`, Feld `propertyNumber`), Vergabe über die Anzahl (N-01). Wird die Objektnummer geändert, behalten die Gebäude die alte Nummer als Vorsilbe (REGEL-32).
+- **Status:** zu klären
+- **Entscheidung:** offen – Vorschlag: wie REGEL-30.
+- **Offene Frage:** –
+
+---
+
+## REGEL-32
+
+- **Regel:** Die Gebäudenummer setzt sich aus der Objektnummer, »-G« und einer laufenden Nummer innerhalb des Objekts zusammen; die Anschrift des Gebäudes wird aus dem Objekt vorbelegt.
+- **Bereich:** Bestand
+- **Anwendungsfall:** AF-13 Gebäude pflegen *(Vorschlag)*
+- **Vorbedingung:** Das Objekt existiert.
+- **Nachbedingung:** Gebäudenummer = Objektnummer + »-G« + (Anzahl Gebäude des Objekts + 1), z. B. »OB-0101-G2«. Anschrift = Straße und Hausnummer des Objekts.
+- **Invariante:** Innerhalb eines Objekts haben keine zwei Gebäude dieselbe Nummer. *(Annahme – im Code nicht abgesichert)*
+- **Betroffene Objekte:** Objekt, seine Gebäude
+- **Aggregat:** Objekt (Gebäude als Entität im Objekt, Vorschlag aus `docs/glossar.md`)
+- **Fundstellen:**
+  - `src/Controller/PropertyController.php::newBuilding()` (Z. 70–71)
+  - `src/Entity/Building.php` (Z. 24) – Spalte ohne `unique`; Migration (Z. 49) – kein eindeutiger Index
+- **Gegenbeobachtung:** Keine Eindeutigkeit in der Datenbank. Die Nummer ist im Formular änderbar (`BuildingType`). Die laufende Nummer hängt von der Anzahl ab (N-01). In den Beispieldaten gibt es keine Dubletten (Abfrage am 12.12.2026).
+- **Status:** zu klären
+- **Entscheidung:** offen
+- **Offene Frage:** Braucht ein Gebäude überhaupt eine eigene Nummer, oder genügt die Bezeichnung innerhalb des Objekts?
+
+---
+
+## REGEL-33
+
+- **Regel:** Jede Mieteinheit hat eine Einheitsnummer; sie ist nur innerhalb ihres Gebäudes eindeutig.
+- **Bereich:** Bestand
+- **Anwendungsfall:** AF-14 Mieteinheit anlegen/pflegen *(Vorschlag)*
+- **Vorbedingung:** Die Einheitsnummer ist nicht leer.
+- **Nachbedingung:** –
+- **Invariante:** Innerhalb eines Gebäudes haben keine zwei Mieteinheiten dieselbe Einheitsnummer. *(Annahme – nur in den Beispieldaten erfüllt, im Code nicht abgesichert)*
+- **Betroffene Objekte:** Mieteinheit, Gebäude
+- **Aggregat:** Mieteinheit (Prüfung über mehrere Einheiten → Anwendungsschicht oder Ablage)
+- **Fundstellen:**
+  - `src/Entity/RentalUnit.php` (Z. 40–41) – `unitNumber`, nur `@Assert\NotBlank`, kein `unique`
+  - `migrations/Version20190301120000.php` (Z. 73) – kein eindeutiger Index auf `unit_number`
+  - `src/Form/RentalUnitType.php` (Z. 23) – Nummer wird von Hand eingegeben, keine Vorbelegung
+  - `src/DataFixtures/AppFixtures.php` (Z. 136) – Schema »WE 03 links« / »GE 01 …«
+- **Gegenbeobachtung:** Die Einheitsnummer ist **systemweit nicht eindeutig**: In den Beispieldaten kommt z. B. »WE 03 links« viermal vor, in verschiedenen Gebäuden (Datenbankabfrage am 12.12.2026). Innerhalb eines Gebäudes gab es keine Dublette, das ist aber nirgends geprüft. ADR-010 und `verhalten.md` (Ereignisse) verweisen auf andere Aggregate über die »Einheitsnummer«, als wäre sie eindeutig.
+- **Status:** widersprüchlich
+- **Entscheidung:** offen – muss vor dem PIM entschieden werden (ADR-010 betroffen). Vorschlag: eine systemweit eindeutige Einheitsnummer (z. B. Gebäudenummer + Einheitsnummer, »OB-0101-G1-WE 03 links«, oder ein eigener Nummernkreis); die heutige Nummer bleibt als Bezeichnung (»Lage«) erhalten.
+- **Offene Frage:** Wie nennt der Fachbereich eine Einheit eindeutig (z. B. am Telefon)?
+
+---
+
+## REGEL-34
+
+- **Regel:** Jedes Objekt gehört genau einem Eigentümer, jedes Gebäude genau einem Objekt und jede Mieteinheit genau einem Gebäude.
+- **Bereich:** Bestand
+- **Anwendungsfall:** AF-12, AF-13, AF-14 *(Vorschlag)*
+- **Vorbedingung:** Beim Anlegen ist die übergeordnete Einheit angegeben (Eigentümer beim Objekt, Objekt beim Gebäude, Gebäude bei der Mieteinheit).
+- **Nachbedingung:** –
+- **Invariante:** Die Zuordnung ist nie leer.
+- **Betroffene Objekte:** Eigentümer, Objekt, Gebäude, Mieteinheit
+- **Aggregat:** Objekt (Eigentümer nur über Eigentümernummer); Mieteinheit (Gebäude nur über Nummer, ADR-010)
+- **Fundstellen:**
+  - `src/Entity/Property.php` (Z. 57–58), `src/Entity/Building.php` (Z. 49–50), `src/Entity/RentalUnit.php` (Z. 46–47) – jeweils `JoinColumn(nullable=false)`
+  - `src/Controller/PropertyController.php::newBuilding()` (Z. 69), `src/Controller/RentalUnitController.php::new()` (Z. 44)
+- **Gegenbeobachtung:** Die Zuordnung ist jederzeit änderbar, ohne Prüfung: Beim Objekt kann der Eigentümer gewechselt werden (`PropertyType`, Feld `owner`), bei der Mieteinheit das Gebäude (`RentalUnitType`, Feld `building`) – auch wenn die Einheit vermietet ist. Frühere Buchungen behalten den alten Eigentümer (LF-08). Ein inaktiver Eigentümer wird im Formular weiterhin angeboten (REGEL-37).
+- **Status:** zu klären
+- **Entscheidung:** offen
+- **Offene Frage:** Ist ein Eigentümerwechsel ein eigener Vorgang (mit Stichtag, z. B. Verkauf)? Darf eine Mieteinheit das Gebäude wechseln, oder ist das nur eine Fehlerkorrektur?
+
+---
+
+## REGEL-35
+
+- **Regel:** Im Bestand kann der Zustand einer Mieteinheit von Hand auf jeden Wert gesetzt werden.
+- **Bereich:** Bestand
+- **Anwendungsfall:** AF-14 Mieteinheit anlegen/pflegen *(Vorschlag)*
+- **Vorbedingung:** – (Befund: keine)
+- **Nachbedingung:** Eine neue Mieteinheit ist »frei«, wenn nichts anderes gewählt wird.
+- **Invariante:** –
+- **Betroffene Objekte:** Mieteinheit
+- **Aggregat:** Mieteinheit
+- **Fundstellen:**
+  - `src/Entity/RentalUnit.php` (Z. 83) – Standard `AVAILABLE`
+  - `src/Form/RentalUnitType.php` (Z. 30) – alle sechs Zustände wählbar
+  - `src/Controller/RentalUnitController.php::handleForm()` (Z. 79–92) – speichert ohne Prüfung
+- **Gegenbeobachtung:** Der Zustand kann dem Mietverhältnis widersprechen (z. B. »vermietet« ohne Mietverhältnis, S-4). Für »gesperrt« und »Renovierung« gibt es keinen eigenen Befehl und keine Bedingung; in den Beispieldaten ist je eine Einheit gesperrt und in Renovierung.
+- **Status:** widersprüchlich
+- **Entscheidung:** teilweise entschieden: reserviert, vermietet und gekündigt nur über Ereignisse der Vermietung (REGEL-19, E-17). Für die übrigen Wechsel – Vorschlag: eigene Befehle »sperren« und »entsperren« (nur aus bzw. nach frei) und »Renovierung beginnen« und »Renovierung beenden« (nach frei). Noch als E-xx in `log.md` festzuhalten.
+- **Offene Frage:** Darf eine vermietete Einheit gesperrt werden (z. B. Wasserschaden)? Wer darf sperren?
+
+---
+
+## REGEL-36
+
+- **Regel:** Die Leerstandsquote eines Objekts ist der Anteil der freien Mieteinheiten an allen Mieteinheiten des Objekts; als vermietet zählen vermietete und gekündigte Einheiten.
+- **Bereich:** Bestand (Auswertung)
+- **Anwendungsfall:** – (Ansicht: Objekt anzeigen, Leerstandsbericht, LF-07, LF-60)
+- **Vorbedingung:** –
+- **Nachbedingung:** Leerstand in % = 100 × freie Einheiten / alle Einheiten, auf eine Stelle gerundet; 0, wenn das Objekt keine Einheiten hat. Mietsumme = Summe der Kaltmieten der aktuellen Mietverhältnisse der vermieteten und gekündigten Einheiten.
+- **Invariante:** –
+- **Betroffene Objekte:** Objekt, Gebäude, Mieteinheiten, Mietverhältnisse (nur gelesen)
+- **Aggregat:** keines – Lesemodell
+- **Fundstellen:**
+  - `src/Service/PropertyService.php::getStatistics()` (Z. 26–47)
+  - `src/Controller/ReportController.php::vacancy()` (Z. 17–25), `src/Controller/PropertyController.php::show()` (Z. 50)
+  - `src/Entity/RentalUnit.php::getCurrentTenancy()` (Z. 284–293) – nur aktiv oder gekündigt
+- **Gegenbeobachtung:** (1) Reservierte, gesperrte Einheiten und Einheiten in Renovierung zählen weder als frei noch als vermietet, sondern als »sonstige« (N-03). (2) In der Liste ausgeblendete Einheiten zählen mit (N-04). (3) Nach einer Aufhebung ist die Einheit »gekündigt«, das Mietverhältnis aber »aufgehoben«; `getCurrentTenancy()` findet es nicht, die Einheit zählt als vermietet, aber mit Kaltmiete 0.
+- **Status:** widersprüchlich
+- **Entscheidung:** offen – Vorschlag: Lesemodell im Zielsystem mit derselben Formel; »aufgehoben« zählt wie »gekündigt« (aktuelles Mietverhältnis bis zum Auszug).
+- **Offene Frage:** Zählen reservierte Einheiten zum Leerstand (sie bringen noch keine Miete)?
+
+---
+
+## REGEL-37
+
+- **Regel:** Ein Eigentümer kann inaktiv und ein Objekt »Verwaltung beendet« sein; im Altsystem hat das keine Folge.
+- **Bereich:** Bestand
+- **Anwendungsfall:** AF-11, AF-12 *(Vorschlag)*
+- **Vorbedingung:** – (Befund: keine)
+- **Nachbedingung:** –
+- **Invariante:** –
+- **Betroffene Objekte:** Eigentümer, Objekt
+- **Aggregat:** Eigentümer; Objekt
+- **Fundstellen:**
+  - `src/Entity/Owner.php` (Z. 17–18, 65), `src/Form/OwnerType.php` (Z. 25)
+  - `src/Entity/Property.php` (Z. 75), `src/Form/PropertyType.php` (Z. 30) – »aktiv« / »Verwaltung beendet«
+  - Gegenprobe: außer der Anzeige in `templates/owner/show.html.twig` (Z. 15) liest keine Stelle in `src/` den Status von Eigentümer oder Objekt
+- **Gegenbeobachtung:** Für ein Objekt mit beendeter Verwaltung können weiter Mieteinheiten, Mietverhältnisse, Meldungen und Buchungen angelegt werden; ein inaktiver Eigentümer kann neuen Objekten zugeordnet werden (N-02). Es gibt im ganzen Bestand keine Aktion zum Löschen.
+- **Status:** zu klären
+- **Entscheidung:** offen
+- **Offene Frage:** Was darf mit einem Objekt nach Ende der Verwaltung noch geschehen (nur lesen)? Darf ein inaktiver Eigentümer neue Objekte bekommen?
+
+---
+
+## REGEL-38
+
+- **Regel:** Zu jedem Mietverhältnis wird beim Aktivieren ein Übergabetermin für den Einzug und bei Kündigung oder Aufhebung ein Übergabetermin für den Auszug angelegt, jeweils 10:00 bis 11:00 Uhr.
+- **Bereich:** Termine (Vermietung → Meldungen/Aufgaben)
+- **Anwendungsfall:** AF-07 aktivieren, AF-08 kündigen, AF-09 aufheben
+- **Vorbedingung:** –
+- **Nachbedingung:** Ein Termin der Art »Wohnungsübergabe« mit Bezug auf das Mietverhältnis existiert: Einzug am Mietbeginn, Auszug am Mietende, Titel mit Einheitsnummer, Beschreibung mit den Namen der Mieter. Fehlt das Datum, liegt der Termin 14 Tage nach heute.
+- **Invariante:** –
+- **Betroffene Objekte:** Mietverhältnis (nur gelesen), Termin
+- **Aggregat:** mehrere → der Termin entsteht als Reaktion auf die Ereignisse »Mietverhältnis aktiviert / gekündigt / aufgehoben« (ADR-006)
+- **Fundstellen:**
+  - `src/Service/AppointmentService.php::createHandover()` (Z. 26–47) – Datum (Z. 28–31), 10:00 (Z. 33), +1 Stunde (Z. 40), Bezug `TENANCY` (Z. 41–42)
+  - `src/Service/TenancyService.php::activate()` (Z. 105) – Einzug
+  - `src/Controller/TenancyController.php::terminate()` (Z. 160), `src/Service/TenancyService.php::terminateImmediately()` (Z. 160) – Auszug
+- **Gegenbeobachtung:** (1) Ein vorhandener Termin wird nie verschoben oder abgesagt: Kündigung und danach Aufhebung ergeben zwei Auszugstermine mit verschiedenen Daten (N-12). (2) Beim Auszug ohne vorherige Kündigung (`recordHandover()`) entsteht kein Termin. (3) Weil die Aufhebung den Zustand nicht prüft (REGEL-24), bekommt auch ein Entwurf einen Auszugstermin. (4) Der Ersatz »heute + 14 Tage« wird praktisch nie erreicht, weil Mietbeginn immer und Mietende bei Kündigung/Aufhebung immer gesetzt ist *(Annahme nach Lesen des Codes)*. (5) Fällt das Mietende auf ein Wochenende, liegt der Termin trotzdem dort.
+- **Status:** widersprüchlich
+- **Entscheidung:** offen – Vorschlag: Termin reagiert auf Ereignisse; ändert sich das Mietende erneut, wird der vorhandene Auszugstermin verschoben statt ein zweiter angelegt.
+- **Offene Frage:** Gilt 10:00 Uhr fest, oder plant die Sachbearbeitung den Übergabetermin selbst?
+
+---
+
+## REGEL-39
+
+- **Regel:** Ein Termin hat eine Art, einen Titel und einen Beginn und bezieht sich auf den gesamten Bestand oder auf genau ein Objekt, Gebäude, eine Mieteinheit, ein Mietverhältnis, eine Meldung oder eine Aufgabe.
+- **Bereich:** Termine (Meldungen/Aufgaben)
+- **Anwendungsfall:** AF-25 Termin planen *(Vorschlag)*
+- **Vorbedingung:** Titel nicht leer, Beginn gesetzt; die Art ist eine der neun Terminarten.
+- **Nachbedingung:** Ein neuer Termin beginnt standardmäßig morgen um 09:00 Uhr.
+- **Invariante:** Ist ein Ende gesetzt, liegt es nicht vor dem Beginn. Der Bezug verweist auf etwas, das existiert. *(beides Annahme – im Code nicht geprüft)*
+- **Betroffene Objekte:** Termin; das Bezugsobjekt (nur über die Nummer)
+- **Aggregat:** Termin
+- **Fundstellen:**
+  - `src/Entity/Appointment.php` (Z. 19–39) – `TYPES`, `REF_TYPES`; Titel `@Assert\NotBlank` (Z. 49–50)
+  - `src/Form/AppointmentType.php` (Z. 20–26) – Ende optional, »ID des Bezugs« als freie Zahl
+  - `src/Controller/AppointmentController.php::new()` (Z. 36–41) – Beginn »tomorrow 09:00«, Bezug aus der Adresse übernommen
+- **Gegenbeobachtung:** Weder das Ende noch der Bezug werden geprüft: Das Ende kann vor dem Beginn liegen, die ID kann auf nichts zeigen oder bei »gesamter Bestand« trotzdem gesetzt sein (S-9). Der Bezug ist eine technische ID, keine fachliche Nummer.
+- **Status:** zu klären
+- **Entscheidung:** offen – Vorschlag: typisierter Bezug über die fachliche Nummer (ADR-010), Ende ≥ Beginn als Invariante des Wertobjekts Zeitraum (wie REGEL-16).
+- **Offene Frage:** Wird ein Termin abgesagt oder durchgeführt (Zustand), oder ist er nur ein Kalendereintrag?
