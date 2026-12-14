@@ -7,11 +7,16 @@ _Tick items off here and move finished work into `progress.md`. Phases: see `dev
 - [ ] `git pull` – local clone is at `083eae6` (27.10.); check what the group pushed since then
 - [ ] Add the template remote: `git remote add vorlage https://github.com/wolpert-coniant/thb_immoverwalt.git` then `git fetch vorlage`
 - [ ] Read through and commit the new docs: `CLAUDE.md`, `docs/*`, `model/adr/*` (decide commit message together)
-- [ ] Group meeting: set each ADR to `angenommen` / change it (`model/adr/README.md`)
-  - [ ] ADR-002 platform (Spring Boot 4.x line + Java 21)
-  - [ ] ADR-006 events vs. one transaction
-  - [ ] ADR-011 JWT vs. session cookie
-  - [ ] ADR-017 **choose the new feature(s)** (NF-1 tenant damage report, NF-2 notifications, or other)
+- [x] Group meeting: confirm ADR-001…007 and ADR-009…019; record the remaining open decisions in `model/adr/README.md`
+  - [x] ADR-002 platform: Java 21, Spring Boot 4.2.0, Maven
+  - [x] ADR-005 modular monolith, Spring Modulith, one database with separated tables
+  - [x] ADR-006 immediate changes in one transaction; follow-up work through events, outbox if reliable delivery is required
+  - [x] ADR-007 PostgreSQL 19
+  - [ ] ADR-007 clarify whether legacy data must be migrated
+  - [ ] ADR-008 decide on the model-driven generator approach
+  - [x] ADR-011 JWT with Spring Security and BCrypt
+  - [x] ADR-017 select both NF-1 and NF-2
+  - [x] ADR-016 client versions: Angular 22.3.x, Node.js 24.15.0+, TypeScript ~6.0.0, RxJS 7.8.x if needed
 - [ ] Confirm the meaning of »2 sub-projects« and the submission/presentation dates (Moodle)
 - [ ] Review AI-drafted model files from 27.10. (`fachmodell.md`, `verhalten.md`, REGEL-15…29); fill »KI-Einsatz: was geprüft, was korrigiert« in `model/logbuch.md`
 - [ ] Put group names into `model/logbuch.md`
@@ -52,6 +57,5 @@ _Tick items off here and move finished work into `progress.md`. Phases: see `dev
 
 ## Questions for the lecturer / Fachbereich (copy to `model/log.md` if new)
 
-- [ ] Is Spring Boot 4 fine, or does the course expect the Spring Boot 3 setup from the examples? (ADR-002)
 - [ ] Is migrating the existing data required, or is new seed data enough? (ADR-007)
 - [ ] Is the Abrechnung really optional for the final submission? (ADR-014)

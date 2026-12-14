@@ -2,8 +2,8 @@
 
 | Feld | Wert |
 |---|---|
-| Status | vorgeschlagen (von der Gruppe zu bestätigen) |
-| Datum | 2026-12-12 |
+| Status | angenommen (Gruppenentscheidung) |
+| Datum | 2026-12-14 |
 | Betrifft | Projektumfang |
 
 ## Kontext
@@ -15,7 +15,8 @@ Das Altsystem hat 64 Funktionen (`docs/legacy_funcs.md`), davon 8 in der Abrechn
 
 - **Iteration 1** (Pflicht): Vermietung (Aggregate Mietverhältnis, Interessent, Mieter), Bestand (Eigentümer, Objekt mit
   Gebäuden, Mieteinheit), Vorgänge (Meldung, Aufgabe, Dienstleister, Termin).
-- **Abrechnung** wird zurückgestellt; die Vermietung veröffentlicht trotzdem die Ereignisse, auf die die Abrechnung später reagiert (ADR-006).
+- **Abrechnung** wird zunächst zurückgestellt und nur umgesetzt, wenn nach den Pflichtbereichen Zeit bleibt; die Vermietung
+  veröffentlicht trotzdem die Ereignisse, auf die die Abrechnung später reagieren kann (ADR-006).
 - **Nicht übernommen**: `bookDeposit` (toter Code, LF-31), CSS-Statusfarbe (LF-62), Merker `noticeGiven` (E-14), Sammeländerung
   von Meldungen ohne Regeln (LF-38) – Letzteres nur, falls die Gruppe nicht anders entscheidet.
 - Lesemodelle (Dashboard, Leerstand) werden als einfache Abfrage-Endpunkte umgesetzt, ohne eigenes Aggregat.

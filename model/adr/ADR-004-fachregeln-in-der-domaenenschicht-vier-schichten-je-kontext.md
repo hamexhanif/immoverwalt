@@ -3,7 +3,7 @@
 | Feld | Wert |
 |---|---|
 | Status | angenommen (Vorgabe der Lehrveranstaltung) |
-| Datum | 2026-12-12 |
+| Datum | 2026-12-14 |
 | Betrifft | Backend-Architektur |
 
 ## Kontext
@@ -19,7 +19,7 @@ Jeder Kontext hat dieselben vier Pakete:
 | Paket | Verantwortung | darf abhängen von |
 |---|---|---|
 | `kern` | Aggregate, Wertobjekte, Aufzählungen, Fachregeln, Domänenereignisse, Repository-**Ports** | nur Java-Standard + `gemeinsam.kern` |
-| `anwendung` | Anwendungsservices: laden → fachlichen Befehl aufrufen → speichern → Ereignisse veröffentlichen; Rechteprüfung (ADR-011) | `kern` |
+| `anwendung` | Anwendungsservices: laden → fachlichen Befehl aufrufen → speichern → Ereignisse veröffentlichen; Rechteprüfung (ADR-011); kontextübergreifende Koordination über Anwendungsservice-Schnittstellen (ADR-006) | `kern`, Anwendungsservice-Schnittstellen anderer Kontexte nur für Koordination (ADR-006) |
 | `schnittstelle` | REST-Controller, Anfrage-/Antwortobjekte, Übersetzung HTTP ↔ Befehl, Fehlerabbildung (ADR-012) | `anwendung`, `kern` (nur lesend) |
 | `ablage` | Persistenzadapter: JPA-Einträge, Spring-Data-Repositories, Implementierung der Ports | `kern` |
 

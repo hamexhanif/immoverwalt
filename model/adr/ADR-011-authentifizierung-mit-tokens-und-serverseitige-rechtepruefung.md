@@ -2,8 +2,8 @@
 
 | Feld | Wert |
 |---|---|
-| Status | vorgeschlagen (von der Gruppe zu bestätigen) |
-| Datum | 2026-12-12 |
+| Status | angenommen (Gruppenentscheidung) |
+| Datum | 2026-12-14 |
 | Betrifft | Sicherheit |
 
 ## Kontext
@@ -13,8 +13,9 @@ Template versteckt (B-02, E-22, F-01). Es gibt keinen CSRF-Schutz (N-17). Künft
 
 ## Entscheidung
 
-- **Spring Security** als OAuth2 Resource Server mit **JWT-Bearer-Tokens**. Für das Projekt stellt das Backend die Tokens
-  selbst aus (Login-Endpunkt, Benutzer aus der Datenbank, BCrypt); ein externer Identity Provider (z. B. Keycloak) ist eine spätere Option.
+- **Spring Security** mit **JWT-Bearer-Tokens** und **BCrypt** zur Passwort-Hashung. Für das Projekt stellt das Backend
+  die Tokens selbst aus (Login-Endpunkt, Benutzer aus der Datenbank); ein externer Identity Provider (z. B. Keycloak)
+  ist eine spätere Option.
 - Rollen: `ADMINISTRATION`, `OBJEKTVERWALTUNG`, `VERMIETUNG` (aus dem Altsystem) und **neu** `MIETER` (Mieter-App).
 - Rechte stehen am **Befehl im PIM** (Erweiterung der Modellsprache, UE05 »4b«), z. B. `aufheben: rolle: ADMINISTRATION`;
   der generierte Anwendungsservice prüft sie (`@PreAuthorize` bzw. explizite Prüfung). Zuordnung Rolle → Befehl ist bis zur Klärung von F-01 eine Annahme.

@@ -2,8 +2,8 @@
 
 | Feld | Wert |
 |---|---|
-| Status | vorgeschlagen (von der Gruppe zu bestätigen) |
-| Datum | 2026-12-12 |
+| Status | angenommen (Gruppenentscheidung) |
+| Datum | 2026-12-14 |
 | Betrifft | Code, API, Modell |
 
 ## Kontext

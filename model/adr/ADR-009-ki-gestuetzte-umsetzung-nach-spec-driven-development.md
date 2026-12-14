@@ -2,8 +2,8 @@
 
 | Feld | Wert |
 |---|---|
-| Status | vorgeschlagen (von der Gruppe zu bestätigen) |
-| Datum | 2026-12-12 |
+| Status | angenommen (Vorgabe der Lehrveranstaltung) |
+| Datum | 2026-12-14 |
 | Betrifft | Arbeitsweise |
 
 ## Kontext
@@ -15,7 +15,8 @@ Development mit einem LLM (Qwen auf dipa, Claude, Copilot). LLM-Ausgaben sind pr
 
 - Für von Hand zu schreibende Teile gilt die Reihenfolge: **Spec** (Fachregel + Akzeptanzbeispiele mit festen Sollwerten)
   → **Rules** (`rules.md`: Vorgabe, Quelle, Prüfung) → **Tests zuerst** → LLM-Vorschlag → Mensch prüft und übernimmt → Tests grün.
-- Sollwerte werden **vor** dem Codevorschlag festgelegt und nie an den Code angepasst.
+- Sollwerte werden **vor** dem Codevorschlag festgelegt und nie an den Code angepasst. KI-Ergebnisse werden nicht
+  ungeprüft übernommen; die Gruppe prüft und verantwortet die fachliche Korrektheit.
 - Jeder KI-Einsatz wird im Logbuch (`model/logbuch.md`, Feld »KI-Einsatz«) festgehalten: Auftrag, übernommen, korrigiert.
 - Der KI-Agent committet nicht selbst; Commits macht die Gruppe nach Review.
 

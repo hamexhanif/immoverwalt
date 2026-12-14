@@ -1,22 +1,22 @@
-# ADR-002 · Zielplattform Java 21 und Spring Boot 4
+# ADR-002 · Zielplattform Java 21 und Spring Boot 4.2.0
 
 | Feld | Wert |
 |---|---|
-| Status | vorgeschlagen (von der Gruppe zu bestätigen) |
-| Datum | 2026-12-12 |
+| Status | angenommen (Gruppenentscheidung) |
+| Datum | 2026-12-14 |
 | Betrifft | Backend |
 
 ## Kontext
 
 Das Altsystem läuft auf PHP 7.4 und Symfony 4.4 – beide ohne Herstellersupport. VL06 fordert: »Unterstützte Plattform
 auswählen und Entscheidung begründen«. Die Lehrbeispiele (VL05/VL06) erzeugen Spring Boot 3 mit Java 17.
-Stand Dezember 2026: Die OSS-Unterstützung für Spring Boot 3.5 endete am 30.06.2026, für 4.0 endet sie am 31.12.2026;
-4.1 (Juni 2026) und 4.2 (November 2026) werden unterstützt.
+Die Zielplattform soll mit Java 21 betrieben werden. Die Gruppe legt die genaue Spring-Boot-Version fest, damit die
+Implementierung reproduzierbar ist und die Version zu Java 21 passt.
 
 ## Entscheidung
 
-- **Java 21 (LTS)**, **Spring Boot 4.x in der jeweils aktuellen unterstützten Linie** (bei Projektstart 4.1 oder 4.2),
-  Build mit **Maven**.
+- **Java 21 (LTS)** und **Spring Boot 4.2.0** als neueste stabile Spring-Boot-Version für Java 21.
+- Build mit **Maven**, entsprechend dem Lehrbeispiel und der Vertrautheit der Gruppe mit Maven.
 - Die Vorlagen des VL06-Generators (`pom.xml.j2`) werden auf Spring Boot 4 angehoben; Abweichungen zu den Lehrbeispielen
   werden in `progress.md` notiert.
 
@@ -32,7 +32,7 @@ Stand Dezember 2026: Die OSS-Unterstützung für Spring Boot 3.5 endete am 30.06
 
 - Spring Boot 4 bringt Breaking Changes gegenüber 3.x (u. a. Jakarta EE 11, Jackson 3, modularisierte Starter) –
   Beispielcode aus dem Netz und aus den Vorlesungen muss teilweise angepasst werden.
-- Vor Abgabe auf die aktuelle Patch-Version heben.
+- Java 21 und Spring Boot 4.2.0 während der Umsetzung konsistent verwenden.
 
 ## Prüfung
 

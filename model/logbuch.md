@@ -57,3 +57,12 @@ Architekturentscheidungen dokumentieren Sie zusätzlich als ADR in `model/adr/`.
 **KI-Einsatz:** Claude hat die Docker-Befehle ausgeführt, den Code gelesen und REGEL-30 bis 39 entworfen. *(Gruppe: Fundstellen nachprüfen, v. a. REGEL-33 Einheitsnummer nicht eindeutig – Datenbankabfrage – und REGEL-36 Gegenbeobachtung 3 in der laufenden Anwendung nachstellen; Vorschläge entscheiden und als E-xx in `log.md` eintragen.)*
 **Offene Fragen:** Eindeutige Einheitsnummer (betrifft ADR-010); Eigentümerwechsel; Folgen von »Verwaltung beendet«; Sperren einer vermieteten Einheit; Übergabetermin fest 10:00?
 **Artefakte:** `model/regelkatalog.md`
+
+## 2026-12-14 – Bestätigung der Architekturentscheidungen
+
+**Was wir gemacht haben:** Gruppenentscheidungen zu ADR-001 bis ADR-019 in den ADRs und im Index nachgetragen.
+**Entscheidung:** ADR-001…007 und ADR-009…019 angenommen; ADR-008 bleibt offen. NF-1 und NF-2 werden umgesetzt.
+**Verworfen:** –
+**KI-Einsatz:** GitHub Copilot (GPT-6-Luna) wird zur Unterstützung beim Aktualisieren der relevanten ADRs und der zugehörigen Dokumentation genutzt.
+**Offene Fragen:** Muss der Datenbestand des Altsystems migriert werden? Welche Modellierungs-/Generatorlösung wird für ADR-008 gewählt?
+**Artefakte:** `model/adr/`

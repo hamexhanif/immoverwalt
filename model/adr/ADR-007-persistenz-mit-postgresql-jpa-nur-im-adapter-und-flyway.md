@@ -2,8 +2,8 @@
 
 | Feld | Wert |
 |---|---|
-| Status | vorgeschlagen (von der Gruppe zu bestätigen) |
-| Datum | 2026-12-12 |
+| Status | angenommen (Gruppenentscheidung; Altdatenmigration offen) |
+| Datum | 2026-12-14 |
 | Betrifft | Ablage |
 
 ## Kontext
@@ -13,7 +13,7 @@ VL06 zeigt zwei Ablagevarianten (Speicher, H2-Datenbank) und fragt, was für dau
 
 ## Entscheidung
 
-- **PostgreSQL** (aktuelle unterstützte Version, z. B. 17) per Docker Compose; Port getrennt vom Altsystem (Altsystem 5433).
+- **PostgreSQL 19** als neueste stabile Version per Docker Compose; Port getrennt vom Altsystem (Altsystem 5433).
 - **Spring Data JPA nur in `ablage/`**: eigene JPA-Eintragsklassen (`…Eintrag`), Abbildung zum Aggregat im Adapter.
   Aggregate enthalten keine JPA-Annotationen (ADR-004).
 - Schema mit **Flyway**-Migrationen (`db/migration`), keine automatische Schemaerzeugung (`ddl-auto=validate`).
@@ -24,13 +24,19 @@ VL06 zeigt zwei Ablagevarianten (Speicher, H2-Datenbank) und fragt, was für dau
 ## Betrachtete Alternativen
 
 - **Doctrine-Schema 1:1 übernehmen** (verworfen): `css_class`, `show_in_list`, `notice_given` und polymorphe Termin-Verweise gehören nicht ins Zielmodell.
-- **Datenmigration der Altdaten**: nicht gefordert; wir laden Beispieldaten neu (ADR-019). Falls gefordert, eigene ADR.
+- **Datenmigration der Altdaten**: noch offen; klären, ob bestehende Altdaten übernommen werden müssen oder Beispieldaten
+  im Zielschema genügen.
 - **H2 dauerhaft** (verworfen): nicht produktionsnah, abweichendes SQL.
 
 ## Konsequenzen
 
 - Mehr Abbildungscode im Adapter; dafür bleibt `kern` frei von Technik.
 - Testcontainers braucht Docker auf dem Entwicklungsrechner (ist wegen des Altsystems ohnehin vorhanden).
+
+## Offene Frage
+
+Müssen Daten aus dem Altsystem migriert werden? Bis zur Klärung wird keine Entscheidung für oder gegen eine
+Altdatenmigration vorausgesetzt.
 
 ## Prüfung
 

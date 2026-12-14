@@ -2,8 +2,8 @@
 
 | Feld | Wert |
 |---|---|
-| Status | vorgeschlagen (von der Gruppe zu bestätigen) |
-| Datum | 2026-12-12 |
+| Status | angenommen (Gruppenentscheidung) |
+| Datum | 2026-12-14 |
 | Betrifft | Backend-Struktur |
 
 ## Kontext
@@ -15,19 +15,21 @@ Die Gruppe hat 2–3 Personen und ein Semester Zeit. Betrieb mehrerer Dienste is
 
 - **Ein** Spring-Boot-Deployable (`backend/`), darin je Kontext ein Top-Level-Paket:
   `de.thb.immoverwalt.bestand`, `.vermietung`, `.vorgaenge`, `.abrechnung` (später), `.gemeinsam`.
-- Kontexte greifen **nicht** auf `kern`-Klassen anderer Kontexte zu; Verweise nur über fachliche Nummern
-  (`Einheitsnummer`, `Mieternummer`) und Ereignisse (ADR-006).
-- Eine Datenbank, aber getrennte Tabellen je Kontext (Präfix oder Schema je Kontext).
+- Kontexte greifen **nicht** auf `kern`-Klassen anderer Kontexte zu. Aggregate referenzieren andere Aggregate nur über
+  fachliche Nummern (`Einheitsnummer`, `Mieternummer`); transaktionale Koordination erfolgt über Anwendungsservice-
+  Schnittstellen, nachgelagerte Folgearbeit über Ereignisse (ADR-006).
+- Eine Datenbank mit getrennten Tabellen je Kontext.
+- **Spring Modulith** wird als unterstützendes Werkzeug eingesetzt, um Modulgrenzen sichtbar zu machen und zu prüfen.
 
 ## Betrachtete Alternativen
 
 - **Microservices je Kontext** (verworfen): Betriebsaufwand (Netz, verteilte Transaktionen, mehrere Datenbanken) ohne Nutzen für die Aufgabe.
 - **Ein Paket für alles nach Technik (`controller/`, `service/` …)** (verworfen): wiederholt die Struktur des Altsystems.
-- **Spring Modulith**: optional als Werkzeug zur Prüfung der Modulgrenzen; Entscheidung bei Bedarf in einer neuen ADR.
+- **Mehrere Datenbanken** (verworfen): unnötiger Betriebs- und Transaktionsaufwand für den modularen Monolithen.
 
 ## Konsequenzen
 
-- Kontextgrenzen sind im Code sichtbar und testbar; späteres Herauslösen bleibt möglich.
+- Kontextgrenzen sind im Code sichtbar und mit Spring Modulith prüfbar; späteres Herauslösen bleibt möglich.
 - Gemeinsame Wertobjekte (Geldbetrag, Zeitraum, Personenname) liegen in `gemeinsam.kern`.
 
 ## Prüfung

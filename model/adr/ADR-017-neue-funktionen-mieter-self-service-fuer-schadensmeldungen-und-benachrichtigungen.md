@@ -2,8 +2,8 @@
 
 | Feld | Wert |
 |---|---|
-| Status | vorgeschlagen (von der Gruppe zu bestätigen) – Auswahl offen |
-| Datum | 2026-12-12 |
+| Status | angenommen (Gruppenentscheidung) |
+| Datum | 2026-12-14 |
 | Betrifft | neue Fachanforderungen |
 
 ## Kontext
@@ -14,7 +14,7 @@ Leitfaden Teil 3 beschreibt die Mieter-App ohne Altsystem (Schritte 1' und 2').
 
 ## Entscheidung
 
-Vorschlag (Gruppe entscheidet):
+Beide Funktionen werden als neue Anforderungen umgesetzt:
 
 1. **NF-1 Mieter meldet Schaden selbst (Mieter-App)**: angemeldeter Mieter wählt sein Mietverhältnis bzw. seine Einheit,
    erfasst Kategorie, Beschreibung, optional Fotos; sieht Status und Verlauf seiner Meldungen (nicht interne Notizen).
@@ -23,8 +23,8 @@ Vorschlag (Gruppe entscheidet):
    Übergabe) erhält der Mieter eine Benachrichtigung (E-Mail, in der PWA zusätzlich Push). Ersetzt den Druckbrief (LF-40).
    Umsetzung als Reaktion auf Domänenereignisse (ADR-006), Versand hinter einem Port (`Benachrichtigungsdienst`).
 
-Alternative Kandidaten: Fristenübersicht (auslaufende Kündigungen, befristete Verträge, B-07), Entwurf verwerfen (E-26),
-strukturierte Zählerstände (F-14).
+Andere erwogene Kandidaten waren eine Fristenübersicht (B-07), Entwurf verwerfen (E-26) und strukturierte Zählerstände
+(F-14); sie werden nicht anstelle von NF-1 und NF-2 umgesetzt.
 
 ## Betrachtete Alternativen
 

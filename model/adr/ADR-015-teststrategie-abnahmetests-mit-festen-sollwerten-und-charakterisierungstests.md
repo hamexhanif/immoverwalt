@@ -2,8 +2,8 @@
 
 | Feld | Wert |
 |---|---|
-| Status | vorgeschlagen (von der Gruppe zu bestätigen) |
-| Datum | 2026-12-12 |
+| Status | angenommen (Gruppenentscheidung) |
+| Datum | 2026-12-14 |
 | Betrifft | Qualitätssicherung |
 
 ## Kontext
@@ -14,8 +14,9 @@ Das Altsystem hat 5 Tests, keiner prüft eine Fachregel. Für die Transformation
 ## Entscheidung
 
 Testpyramide je Kontext:
-1. **Fachregeltests** (JUnit 5, ohne Spring) je Regel aus `model/regelkatalog.md`, benannt nach der Regel
-   (z. B. `regel23_ende_drei_kalendermonate_nach_kuendigung`). Sollwerte aus der Spec, vorher festgelegt.
+1. **Fachregeltests** (JUnit 5, ohne Spring) für jede Regel aus `model/regelkatalog.md`, mit ausreichenden positiven,
+   negativen und Grenzfalltests entsprechend der Regel. Tests heißen nach der Regel (z. B.
+   `regel23_ende_drei_kalendermonate_nach_kuendigung`); Sollwerte kommen aus der Spec und stehen vor der Implementierung fest.
 2. **Zustandsautomat-Tests** (generiert): jeder nicht erlaubte Übergang wirft `ZustandVerletzt`.
 3. **Architekturtests** (ArchUnit, ADR-004/005).
 4. **Adaptertests** mit Testcontainers (ADR-007).

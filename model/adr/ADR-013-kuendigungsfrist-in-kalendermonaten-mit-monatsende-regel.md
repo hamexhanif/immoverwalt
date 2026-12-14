@@ -2,8 +2,8 @@
 
 | Feld | Wert |
 |---|---|
-| Status | vorgeschlagen (von der Gruppe zu bestätigen) |
-| Datum | 2026-12-12 |
+| Status | angenommen (Gruppenentscheidung; nach Lehrbeispiel) |
+| Datum | 2026-12-14 |
 | Betrifft | Vermietung, REGEL-23 |
 
 ## Kontext

@@ -2,8 +2,8 @@
 
 | Feld | Wert |
 |---|---|
-| Status | vorgeschlagen (von der Gruppe zu bestätigen) |
-| Datum | 2026-12-12 |
+| Status | angenommen (Gruppenentscheidung) |
+| Datum | 2026-12-14 |
 | Betrifft | Teilprojekt Clients |
 
 ## Kontext
@@ -13,9 +13,12 @@ Die Twig-Oberfläche des Altsystems enthält Regeln (S-2).
 
 ## Entscheidung
 
-- `frontend-verwaltung/`: **Angular** (aktuelle LTS-Version) für die Mitarbeitenden; ersetzt die Twig-Oberfläche funktional
-  für die migrierten Bereiche.
+- `frontend-verwaltung/`: **Angular 22.3.x** für die Mitarbeitenden; ersetzt die Twig-Oberfläche funktional für die
+  migrierten Bereiche. **Node.js 24.15.0 oder höher** (LTS) und **TypeScript `~6.0.0`** werden verwendet; Angular 22
+  benötigt TypeScript `>=6.0.0 <6.1.0`.
 - `mieter-app/`: **PWA** (Angular mit Service Worker) für Mieter (neue Funktion, ADR-017).
+- **RxJS 7.8.x** wird bei Bedarf eingesetzt, etwa für `HttpClient`, Router-Observables oder streambasierte Bibliotheken;
+  es ist optional, wenn Signale genügen.
 - Beide nutzen einen aus `openapi.yaml` **generierten TypeScript-Client** (z. B. `openapi-generator` typescript-angular).
 - Clients zeigen Aktionen nur anhand von `erlaubteAktionen` aus der API (ADR-003).
 

@@ -1,6 +1,6 @@
 # progress.md – Project status
 
-_Last update: 2026-12-12_
+_Last update: 2026-12-14_
 
 ## Repository state
 
@@ -39,7 +39,7 @@ _Last update: 2026-12-12_
 |---|---|
 | `docs/Plan.md` – legacy structure + target structure | ✅ new (2026-12-12) |
 | `docs/legacy_funcs.md` – 64 functions, findings N-01…N-17 | ✅ new |
-| `model/adr/` – ADR-001…019 | ✅ new, **status »vorgeschlagen«** – group must accept/reject |
+| `model/adr/` – ADR-001…019 | ✅ ADR-001…007, ADR-009…019 angenommen; ADR-008 noch offen; Altdatenmigration in ADR-007 offen |
 | `docs/glossar.md` – project glossary | ✅ new |
 | `CLAUDE.md`, `docs/dev_plan.md`, `docs/todo.md` | ✅ new |
 | `model/logbuch.md` | ⚠ last entry 2026-10-27; group names missing; »KI-Einsatz: was geprüft, was korrigiert?« still open |
@@ -57,10 +57,10 @@ _Last update: 2026-12-12_
 | Part | State |
 |---|---|
 | PIM YAML (`modell/`) | not started |
-| Generator (`generator/`) | not started (base: VL06 generator, Spring Boot 3 / Java 17 → must be raised, ADR-002) |
+| Generator (`generator/`) | not started (base: VL06 generator; target Java 21 / Spring Boot 4.2.0, ADR-002) |
 | Backend | not started |
 | Clients | not started |
-| New features (ADR-017) | not chosen yet |
+| New features (ADR-017) | NF-1 Schadensmeldungen und NF-2 Benachrichtigungen angenommen |
 
 ## Rule → test → result (fill in during implementation)
 
