@@ -1,9 +1,10 @@
-# Anwendungsfälle – Vermietung (Leitfaden Schritt 2)
+# Anwendungsfälle – Vermietung und Bestand (Leitfaden Schritt 2)
 
-Die Routen aus `bestand.md` sind zu fachlichen Anwendungsfällen gebündelt: **Wer will was erreichen?**
+Die Routen der Vermietung und des Bestands aus `bestand.md` sind zu fachlichen Anwendungsfällen gebündelt: **Wer will was erreichen?**
 Reine Anzeigen ohne Fachlogik sind keine eigenen Anwendungsfälle; sie stehen unten bei »Zugeordnete Ansichten«.
 
-Nummerierung: AF-01 bis AF-10 für die Vermietung. Bestand und Meldungen/Aufgaben folgen ab AF-11 (siehe Logbuch).
+Nummerierung: AF-01 bis AF-10 für die Vermietung. AF-11 bis AF-14 für den Bestand (Vorschläge aus `docs/legacy_funcs.md`).
+Meldungen/Aufgaben folgen anschließend (siehe Logbuch E-03).
 
 ## Akteure
 
@@ -15,6 +16,7 @@ Nummerierung: AF-01 bis AF-10 für die Vermietung. Bestand und Meldungen/Aufgabe
 
 > Das Altsystem prüft die Rollen nicht (alle Routen nur `ROLE_USER`). Die Zuordnung Akteur → Anwendungsfall ist
 > deshalb eine **Annahme** aus den Rollennamen und ist mit dem Fachbereich zu klären (Logbuch F-01).
+> Das gilt auch für die Zuordnung von AF-11 bis AF-14 zur Objektverwaltung.
 
 ## Anwendungsfälle
 
@@ -30,6 +32,10 @@ Nummerierung: AF-01 bis AF-10 für die Vermietung. Bestand und Meldungen/Aufgabe
 | AF-08 | Mietverhältnis kündigen | Sachbearbeitung Vermietung (Annahme) | Ich erfasse eine eingegangene Kündigung mit Datum, damit das Mietende nach Kündigungsfrist feststeht und die Rückgabe geplant wird. | `tenancy_terminate` | Vermietung |
 | AF-09 | Mietverhältnis aufheben | Administration | Ich beende ein Mietverhältnis sofort zu einem gewählten Datum (Aufhebung oder fristlose Kündigung), damit die Rückgabe ohne Kündigungsfrist geplant werden kann. | `tenancy_terminate_immediately` | Vermietung |
 | AF-10 | Übergabe protokollieren | Sachbearbeitung Vermietung | Ich halte beim Einzug und beim Auszug Zählerstände, Schlüssel und Mängel fest; mit dem Auszug endet das Mietverhältnis und die Einheit wird wieder frei oder geht in die Renovierung. | `handover_new` | Vermietung |
+| AF-11 | Eigentümer pflegen | Objektverwaltung | Ich erfasse einen Eigentümer und halte seine Kontaktdaten aktuell, damit ich ihn bei Fragen zu seinen Objekten erreichen kann. | `owner_new`, `owner_edit` | Bestand |
+| AF-12 | Objekt anlegen und pflegen | Objektverwaltung | Ich lege ein Objekt mit Anschrift und Eigentümer an und pflege seine Daten, damit feststeht, welches Objekt ich für wen verwalte. | `property_new`, `property_edit` | Bestand |
+| AF-13 | Gebäude pflegen | Objektverwaltung | Ich erfasse die Gebäude eines Objekts mit Bezeichnung und Anschrift und halte die Angaben aktuell, damit ich die Mieteinheiten dem richtigen Gebäude zuordnen kann. | `building_new`, `building_edit` | Bestand |
+| AF-14 | Mieteinheit anlegen und pflegen | Objektverwaltung | Ich lege eine Mieteinheit im Gebäude an und pflege Typ, Fläche, Kaltmiete und NK-Vorauszahlung, damit die Angaben für die Vermietung aktuell sind. | `unit_new`, `unit_edit` | Bestand |
 
 **Prüffrage:** Lässt sich jeder Anwendungsfall in einem Satz aus Sicht des Akteurs formulieren? – Ja, siehe Spalte »Ziel«.
 
@@ -42,8 +48,16 @@ Nummerierung: AF-01 bis AF-10 für die Vermietung. Bestand und Meldungen/Aufgabe
 | `tenant_index`, `tenant_show` | Liste, Suche und Detail der Mieter | AF-04 |
 | `tenancy_index` | Liste der Mietverhältnisse mit Filter (laufende, Entwürfe, …) | AF-05 bis AF-10 (Einstieg) |
 | `tenancy_show` | Detail eines Mietverhältnisses; alle Aktionen AF-06 bis AF-10 starten hier | AF-05 bis AF-10 (Einstieg) |
+| `owner_index` | Liste der Eigentümer mit Anzahl der Objekte und Status | AF-11 |
+| `owner_show` | Eigentümerdaten und zugehörige Objekte | AF-11 |
+| `property_index` | Liste der Objekte mit Eigentümer und Anzahl der Gebäude | AF-12 |
+| `property_show` | Objektdaten, Kennzahlen, Gebäude, Einheiten und Termine, Einstieg zur Gebäude- und Einheitenpflege | AF-12, AF-13, AF-14 |
+| `unit_index` | Liste der Mieteinheiten mit Filter nach Status | AF-14 |
+| `unit_show` | Einheitendaten, Mietverhältnisse, Mieter, Meldungen, Sollstellungen, Interessenten und Termine, Einstieg zur Vertragsanlage bei »frei« | AF-14, AF-05 |
 
 ## Ablauf der Anwendungsfälle
+
+Die gestrichelten Pfeile im Bestand zeigen die Zuordnung der Stammdaten. Eine feste Reihenfolge der Pflege ist damit nicht vorgegeben.
 
 ```mermaid
 flowchart LR
@@ -59,6 +73,16 @@ flowchart LR
     AF07 --> AF09[AF-09 aufheben]
     AF08 --> AF10b[AF-10 Übergabe Auszug]
     AF09 --> AF10b
+
+    subgraph Bestand
+        AF11[AF-11 Eigentümer pflegen]
+        AF12[AF-12 Objekt anlegen und pflegen]
+        AF13[AF-13 Gebäude pflegen]
+        AF14[AF-14 Mieteinheit anlegen und pflegen]
+        AF12 -. Eigentümer des Objekts .-> AF11
+        AF13 -. Objekt des Gebäudes .-> AF12
+        AF14 -. Gebäude der Einheit .-> AF13
+    end
 ```
 
 ## Betrachtet, aber kein eigener Anwendungsfall
