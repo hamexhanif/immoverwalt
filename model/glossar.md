@@ -1,6 +1,6 @@
-# Glossar – Vermietung (Leitfaden Schritt 3)
+# Glossar – Vermietung und Bestand (Leitfaden Schritt 3)
 
-Gemeinsame Fachsprache (Ubiquitous Language) für die Anwendungsfälle AF-01 bis AF-10.
+Gemeinsame Fachsprache (Ubiquitous Language) für die Anwendungsfälle AF-01 bis AF-10 (Vermietung) und AF-11 bis AF-14 (Bestand).
 Für jeden Begriff: Wie heißt er in Oberfläche, Code und Datenbank? Was bedeutet er? Welcher Begriff gilt ab jetzt?
 
 **Regel:** Ab jetzt wird in allen Dateien unter `model/` nur der Begriff in der ersten Spalte verwendet.
@@ -90,6 +90,23 @@ Für jeden Begriff: Wie heißt er in Oberfläche, Code und Datenbank? Was bedeut
 | verworfen | – | – | – | Zustand eines Entwurfs, der nicht unterschrieben wird; Endzustand. | **neu**, **Annahme** (E-26, F-11) |
 | Mietverhältnis angelegt / aktiviert / gekündigt / aufgehoben / beendet | Erfolgsmeldungen (»… als Entwurf angelegt«, »ist jetzt aktiv«) | – | – | Fachliche Ereignisse des Mietverhältnisses (Vergangenheitsform); andere Bereiche reagieren darauf. | Befehl = Gegenwart (»kündigen«), Ereignis = Vergangenheit (»gekündigt«), VL 4 |
 | Interessent zugesagt, Besichtigung geplant | »Zusage«, »Besichtigung planen« | – | – | Fachliche Ereignisse des Interessenten. | wie oben |
+
+## Bestand (Stammdaten)
+
+| Begriff (gewählt) | Oberfläche | Code | Datenbank | Definition | Begründung der Wahl |
+|---|---|---|---|---|---|
+| Eigentümer | »Eigentümer«, »Name / Firma« | `Owner` | `owner` | Person oder Firma, der ein Objekt gehört. | Begriff der Oberfläche; von der Objektverwaltung zu unterscheiden |
+| Eigentümernummer | »Eigentümernummer« | `Owner::ownerNumber` | `owner.owner_number` | Eindeutige fachliche Nummer eines Eigentümers. | wie im Formular |
+| Objekt | »Objekt«, »Objekte« | `Property` | `property` | Von der Hausverwaltung betreute Immobilie, die einem Eigentümer zugeordnet ist und mehrere Gebäude umfassen kann. | Oberfläche; »Gebäude« bezeichnet nur einen Teil des Objekts |
+| Objektnummer | »Objektnummer« | `Property::propertyNumber` | `property.property_number` | Eindeutige fachliche Nummer eines Objekts. | wie im Formular |
+| Gebäude | »Gebäude«, »Gebäude hinzufügen« | `Building` | `building` | Bauwerk, das zu einem Objekt gehört und dem Mieteinheiten zugeordnet werden können. | Oberfläche; unterscheidet das einzelne Gebäude vom Objekt |
+| Gebäudenummer | »Gebäudenummer« | `Building::buildingNumber` | `building.building_number` | Nummer eines Gebäudes im Objekt. | wie im Formular; nicht mit der Hausnummer zu verwechseln |
+| Einheitsnummer | »Einheit« | `RentalUnit::unitNumber` | `rental_unit.unit_number` | Bezeichnung einer Mieteinheit im Gebäude. | »Einheit« steht in der Oberfläche für die Mieteinheit und für ihre Nummer |
+| Leerstand | »Leerstand«, »Leerstandsbericht« | `PropertyService::getStatistics()`, `vacancy` | – (berechnet) | Als Leerstand zählen im Altsystem nur freie Mieteinheiten. Die Leerstandsquote ist ihr Anteil an allen Mieteinheiten eines Objekts in Prozent. | Begriff des Berichts; »frei« ist der Zustand der einzelnen Mieteinheit |
+
+Das Altsystem schlägt Eigentümer-, Objekt- und Gebäudenummern anhand der jeweiligen Anzahl vor (N-01).
+Für Gebäude- und Einheitsnummern erzwingt die Datenbank keine Eindeutigkeit. Beim Leerstand zählt nur »frei« (`AVAILABLE`, N-03).
+Nummernvergabe und Berechnung des Leerstands im Zielsystem sind noch offen (siehe `docs/legacy_funcs.md`).
 
 ## Verworfene Begriffe
 
