@@ -154,3 +154,44 @@ Beim Lesen gefundene Regelkandidaten, noch nicht in `regelkatalog.md` eingetrage
 - Was wir selbst geprüft haben: *(von der Gruppe ausfüllen – z. B. welche Fundstellen nachgelesen, welche Entscheidungen geändert)*
 - Grenzen: Die KI hat den Code gelesen, die Anwendung aber nicht ausgeführt. Mieternummer, Interessentennummer,
   »Entwurf verwerfen« und die Regeln zu befristeten Verträgen sind **Annahmen** und mit dem Fachbereich zu klären.
+
+---
+
+## 2026-12-15 – Bestand (Leitfaden Schritte 1–4)
+
+### Vorgehen
+
+1. 14 Routen des Bestands (LF-01 bis LF-14 aus `docs/legacy_funcs.md`) im Quellcode geprüft → `bestand.md`.
+2. Routen zu vier Anwendungsfällen gebündelt und sechs Ansichten zugeordnet → `anwendungsfaelle.md` (AF-11 bis AF-14).
+3. Acht Begriffe in Oberfläche, Code und Datenbankmigration verglichen → `glossar.md`.
+4. AF-11 bis AF-14 dem Kontext **Bestand** zugeordnet → `kontexte.md`.
+
+### Entscheidungen
+
+| Nr. | Entscheidung | Begründung | verworfen |
+|---|---|---|---|
+| siehe E-02 | Listen und Details wie bei der Vermietung den Anwendungsfällen zugeordnet. | Sie dienen der Anzeige und als Einstieg in die Pflege. | eigener AF je Ansicht |
+| siehe E-03 | Nummerierung ab AF-11 fortgeführt. | AF-01 bis AF-10 bleiben bei der Vermietung. | Nummerierung aus dem Leitfaden übernehmen |
+
+### Offene Fragen an den Fachbereich
+
+| Nr. | Frage | betrifft |
+|---|---|---|
+| siehe F-01 | Wer darf welche Stammdaten pflegen? Objektverwaltung ist ein **Vorschlag**, im Altsystem genügt `ROLE_USER`. | AF-11 bis AF-14 |
+| F-18 | Wie sollen Eigentümer-, Objekt- und Gebäudenummern vergeben werden? Heute hängt der Vorschlag von der Anzahl vorhandener Einträge ab. | N-01, AF-11 bis AF-13 |
+| F-19 | Welche Folgen sollen »inaktiv« beim Eigentümer und »Verwaltung beendet« beim Objekt haben? | N-02, AF-11, AF-12 |
+| F-20 | Zählen für die Leerstandsquote wie bisher nur freie Mieteinheiten als Leerstand? | N-03, AF-12 |
+| F-21 | Sollen ausgeblendete Mieteinheiten wie bisher in der Objektstatistik mitzählen? | N-04, AF-12, AF-14 |
+| F-22 | Gehören die Datenzugriffe von `property_show` und `unit_show` auf Vermietung und Meldungen/Aufgaben in die Kontextübersicht, bei `unit_show` auch der Zugriff auf die Abrechnung? | AF-12, AF-14, `kontexte.md` |
+
+### Offene Aufgaben
+
+- [ ] Routen und Entities mit `debug:router` und `doctrine:mapping:info` abgleichen.
+- [ ] Schritte 1–4 im Team gegenlesen, Fundstellen zu N-01 bis N-04 prüfen und Mermaid-Diagramm in `anwendungsfaelle.md` in der Vorschau ansehen.
+- [ ] Schritte 5–8 für **Bestand** und Schritte 1–8 für **Meldungen/Aufgaben**.
+
+### KI-Einsatz
+
+- Werkzeug: OpenAI Codex für die statische Quellcodeanalyse und die Änderungen an der Dokumentation, ChatGPT für Hinweise und Prüfung der Diffs.
+- Was wir selbst geprüft haben: *(von der Gruppe ausfüllen)*
+- Grenzen: Die Anwendung wurde nicht ausgeführt. Die Zuständigkeit der Objektverwaltung ist eine **Annahme** (F-01).

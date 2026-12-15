@@ -66,3 +66,12 @@ Architekturentscheidungen dokumentieren Sie zusätzlich als ADR in `model/adr/`.
 **KI-Einsatz:** GitHub Copilot (GPT-6-Luna) wird zur Unterstützung beim Aktualisieren der relevanten ADRs und der zugehörigen Dokumentation genutzt.
 **Offene Fragen:** Muss der Datenbestand des Altsystems migriert werden? Welche Modellierungs-/Generatorlösung wird für ADR-008 gewählt?
 **Artefakte:** `model/adr/`
+
+## 2026-12-15 – Bestand (Leitfaden Schritte 1–4)
+
+**Was wir gemacht haben:** 14 Routen des Bestands analysiert, AF-11 bis AF-14 formuliert, acht Begriffe im Glossar ergänzt und die Anwendungsfälle dem Kontext Bestand zugeordnet.
+**Entscheidung:** Bestehende Entscheidungen E-02 und E-03 auf den Bestand angewendet. **Begründung:** siehe `log.md`.
+**Verworfen:** Eigene Anwendungsfälle für reine Listen- und Detailansichten.
+**KI-Einsatz:** OpenAI Codex für Quellcodeanalyse und Dokumentation, ChatGPT für Hinweise und Prüfung der Diffs. Manuelle Prüfung im Team steht noch aus.
+**Offene Fragen:** F-01 und F-18 bis F-22 in `log.md`; Laufzeitprüfung steht noch aus.
+**Artefakte:** `model/bestand.md`, `model/anwendungsfaelle.md`, `model/glossar.md`, `model/kontexte.md`, `model/log.md`.
