@@ -3,14 +3,14 @@
 Anwendungsfälle und Begriffe werden abgegrenzten Kontexten (Bounded Contexts) zugeordnet.
 Wo ein Begriff in zwei Bereichen etwas anderes bedeutet, liegt eine Kontextgrenze.
 
-Grundlage ist der Vorschlag aus VL 3 (Folie 14). Ausgearbeitet ist bisher die **Vermietung**;
-Bestand und Meldungen/Aufgaben werden zu Hause ergänzt (Pflichtbereiche), Abrechnung ist optional.
+Grundlage ist der Vorschlag aus VL 3 (Folie 14). Ausgearbeitet sind bisher die **Vermietung** und der **Bestand**.
+Meldungen/Aufgaben werden zu Hause ergänzt (Pflichtbereich), Abrechnung ist optional.
 
 ## Übersicht
 
 | Kontext | Zentrale Begriffe | Anwendungsfälle | nutzt Daten von |
 |---|---|---|---|
-| Bestand | Eigentümer, Objekt, Gebäude, Mieteinheit, Angebotsmiete, Zustand Mieteinheit | *ab AF-11 (zu Hause)* | – |
+| Bestand | Eigentümer, Objekt, Gebäude, Mieteinheit, Angebotsmiete, Zustand Mieteinheit | AF-11 bis AF-14 | – |
 | **Vermietung** | Interessent, Besichtigung, Zusage, Mieter, Mietverhältnis, Kündigung, Aufhebung, Übergabe | AF-01 bis AF-10 | Bestand (Mieteinheit, Angebotsmiete, Zustand Mieteinheit); Meldungen/Aufgaben (Mitarbeiter für die Besichtigung) |
 | Meldungen/Aufgaben | Meldung, Aufgabe, Dienstleister, Termin | *zu Hause* | Bestand (Objekt, Mieteinheit); Vermietung (Mieter als meldende Person) |
 | Abrechnung (optional) | Sollstellung, Zahlung, Mieterkonto, Buchung | – | Vermietung (Mietverhältnis, Kaltmiete, Nebenkostenvorauszahlung, Kaution, Mietbeginn/-ende) |
@@ -32,6 +32,10 @@ Der Termin steht nach dem Vorschlag aus VL 3 bei Meldungen/Aufgaben. Die Vermiet
 | AF-08 Mietverhältnis kündigen | Vermietung | – |
 | AF-09 Mietverhältnis aufheben | Vermietung | – |
 | AF-10 Übergabe protokollieren | Vermietung | Übergabe beendet bzw. startet die Nutzung durch den Mieter |
+| AF-11 Eigentümer pflegen | Bestand | Eigentümer und Kontaktdaten gehören zu den Stammdaten der Objektverwaltung |
+| AF-12 Objekt anlegen und pflegen | Bestand | Anschrift und Zuordnung zum Eigentümer beschreiben das Objekt |
+| AF-13 Gebäude pflegen | Bestand | jedes Gebäude gehört zu einem Objekt |
+| AF-14 Mieteinheit anlegen und pflegen | Bestand | Fläche und Angebotsmiete gehören zur Mieteinheit, die vereinbarte Kaltmiete zum Mietverhältnis |
 
 **Prüffrage:** Gehört jeder Anwendungsfall zu genau einem Kontext? – Ja.
 
