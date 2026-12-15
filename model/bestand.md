@@ -1,6 +1,6 @@
-# Bestand – Vermietung (Leitfaden Schritt 1)
+# Bestand – Vermietung und Stammdaten (Leitfaden Schritt 1)
 
-Bestandsaufnahme aller Aktionen der **Vermietung** im Altsystem ImmoVerwalt.
+Bestandsaufnahme aller Aktionen der **Vermietung** und des **Bestands (Stammdaten)** im Altsystem ImmoVerwalt.
 Jede Route ist eine Aktion, die ein Nutzer auslösen kann. Für jede Route wurde die Controller-Methode
 (und, wo vorhanden, die Service-Methode) gelesen.
 
@@ -64,3 +64,53 @@ nirgends geprüft. Einzige Einschränkung: der Button »Aufhebung / fristlos« e
 
 **Prüffrage:** Ist jede Route der Vermietung erfasst? – Ja, alle Routen aus `LettingController`, `TenancyController`
 und `TenantController` (18). Abgleich mit `debug:router` siehe Logbuch.
+
+## Routen des Bestands
+
+> Hinweis: Der Bestand wurde statisch im Quellcode geprüft. Der Abgleich mit `debug:router` und `doctrine:mapping:info` steht noch aus.
+> Nr. 1–14 gelten nur in diesem Abschnitt und entsprechen der Reihe nach LF-01 … LF-14 in `docs/legacy_funcs.md`.
+
+| Nr. | Route | Methode, URL | Controller → Service | Was passiert fachlich? | Beobachtung |
+|---|---|---|---|---|---|
+| 1 | `owner_index` | ANY `/stammdaten/eigentuemer/` | `OwnerController::index()` | Liste aller Eigentümer nach Name mit Anzahl der Objekte und Status. | auch inaktive Eigentümer |
+| 2 | `owner_new` | GET, POST `/stammdaten/eigentuemer/neu` | `OwnerController::new()` → `handleForm()` | Eigentümer anlegen: Name/Firma, Anschrift, Ansprechpartner, E-Mail, Telefon, Status. Eigentümernummer `EI-xxxx` vorbelegt (Anzahl Eigentümer + 1). | Nummer änderbar (N-01) |
+| 3 | `owner_show` | ANY `/stammdaten/eigentuemer/{id}` | `OwnerController::show()` | Eigentümerdaten und alle seine Objekte mit Anschrift und Verwaltungsbeginn anzeigen. | Anzeige |
+| 4 | `owner_edit` | GET, POST `/stammdaten/eigentuemer/{id}/bearbeiten` | `OwnerController::edit()` → `handleForm()` | Eigentümerdaten ändern, auch Status (aktiv / inaktiv). | inaktive Eigentümer bleiben im Objektformular auswählbar (N-02) |
+| 5 | `property_index` | ANY `/stammdaten/objekte/` | `PropertyController::index()` | Liste aller Objekte nach Bezeichnung mit Anschrift, Eigentümer, Anzahl der Gebäude und Baujahr. | Listenansicht, keine Filterung nach Status |
+| 6 | `property_new` | GET, POST `/stammdaten/objekte/neu` | `PropertyController::new()` → `PropertyService::nextPropertyNumber()` → `handleForm()` | Objekt anlegen: Bezeichnung, Anschrift, Eigentümer, Baujahr, Verwaltungsbeginn, Status. Objektnummer `OB-xxxx` vorbelegt (Anzahl Objekte + 101). | Nummer änderbar (N-01) |
+| 7 | `property_show` | ANY `/stammdaten/objekte/{id}` | `PropertyController::show()` → `PropertyService::getStatistics()` / `AppointmentService::findFor()` | Objektdaten, Gebäude mit Einheiten und Mietern, Termine. Kennzahlen: Anzahl Einheiten, Wohn-/Nutzfläche, Soll-Kaltmiete, Leerstandsquote. | »gekündigt« zählt als vermietet, nur »frei« als Leerstand, reserviert / Renovierung / gesperrt als »sonstige« (N-03) |
+| 8 | `property_edit` | GET, POST `/stammdaten/objekte/{id}/bearbeiten` | `PropertyController::edit()` → `handleForm()` | Objektdaten ändern, auch Eigentümer und Status (aktiv / Verwaltung beendet). | »Verwaltung beendet« verhindert keine Gebäudeanlage (N-02) |
+| 9 | `building_new` | GET, POST `/stammdaten/objekte/{id}/gebaeude/neu` | `PropertyController::newBuilding()` → `handleBuildingForm()` | Gebäude zum Objekt anlegen: Bezeichnung, Anschrift, Anzahl Etagen, Baujahr. Straße und Hausnummer vom Objekt vorbelegt. | Gebäudenummer `<Objektnummer>-G<n>` vorbelegt (Anzahl Gebäude des Objekts + 1, N-01) |
+| 10 | `building_edit` | GET, POST `/stammdaten/objekte/gebaeude/{id}/bearbeiten` | `PropertyController::editBuilding()` → `handleBuildingForm()` | Gebäudedaten ändern. | Zuordnung zum Objekt im Formular nicht änderbar |
+| 11 | `unit_index` | ANY `/stammdaten/einheiten/` | `RentalUnitController::index()` → `RentalUnitRepository::findForList()` | Liste der Mieteinheiten mit Filter nach Status, sortiert nach Objektname und Einheitennummer. | nur Einheiten mit `showInList = true`; ausgeblendete Einheiten zählen in der Objektstatistik mit (N-04) |
+| 12 | `unit_new` | GET, POST `/stammdaten/einheiten/neu/{building}` | `RentalUnitController::new()` → `handleForm()` | Mieteinheit anlegen: Nummer, Gebäude (vorbelegt), Typ (Wohnung / Gewerbe), Etage, Fläche, Kaltmiete (Angebot), NK-Vorauszahlung, Status, »in Liste anzeigen«. | Gebäude änderbar; Status frei wählbar (REGEL-19) |
+| 13 | `unit_show` | ANY `/stammdaten/einheiten/{id}` | `RentalUnitController::show()` → `RentalUnit::getCurrentTenancy()` / `ChargeRepository::findForTenancy()` / `AppointmentService::findFor()` | Einheitendaten, Mietverhältnisse, aktuelle Mieter, Meldungen, letzte sechs Sollstellungen des aktuellen Vertrags, Interessenten und Termine. | Button »Mietvertrag anlegen« nur bei »frei« (REGEL-01) |
+| 14 | `unit_edit` | GET, POST `/stammdaten/einheiten/{id}/bearbeiten` | `RentalUnitController::edit()` → `handleForm()` | Mieteinheit ändern. Benutzername wird vermerkt, `RentalUnit::touch()` setzt Änderungszeitpunkt und Statusfarbe. | keine Prüfung gegen das Mietverhältnis → »vermietet« auch ohne Vertrag möglich |
+
+**Ergebnis:** 14 Routen (4 Eigentümer, 4 Objekte, 2 Gebäude, 4 Mieteinheiten). Gebäude gehören zum `PropertyController`.
+
+## Angrenzende Routen (anderer Bereich, aber Teil der Abläufe)
+
+| Route | Bereich | Bezug zum Bestand |
+|---|---|---|
+| `tenancy_new` | Vermietung | »Mietvertrag anlegen« auf der Einheit; Controller lässt auch »reserviert« zu (`templates/unit/show.html.twig:48–50`, `src/Controller/TenancyController.php:54`) |
+| `issue_new` | Meldungen | »Meldung erfassen« zur Einheit (`templates/unit/show.html.twig:76`) |
+| `report_vacancy` | Berichte | Leerstandsbericht je Objekt, gleiche Berechnung wie in der Objektansicht (`src/Controller/ReportController.php:20–21`, `PropertyService::getStatistics()`, N-03, N-04) |
+
+## Entities des Bestands
+
+| Entity | Tabelle | Inhalt | Bemerkung |
+|---|---|---|---|
+| `Owner` | `owner` | Eigentümer | Eigentümernummer eindeutig; Status `ACTIVE` / `INACTIVE` |
+| `Property` | `property` | Objekt | Objektnummer eindeutig; ein Eigentümer; Status `ACTIVE` / `ENDED` |
+| `Building` | `building` | Gebäude | gehört zu einem Objekt; eigene Anschrift |
+| `RentalUnit` | `rental_unit` | Mieteinheit | gehört zu einem Gebäude; Status `AVAILABLE`, `RESERVED`, `RENTED`, `NOTICE_GIVEN`, `RENOVATION`, `BLOCKED` |
+
+Tabellen und Fremdschlüssel: `migrations/Version20190301120000.php:49–50, 63–64, 68–70, 73–74, 98, 108, 110`.
+
+## Rechte
+
+`config/packages/security.yaml:12–15, 33–36`: Alle Routen des Bestands verlangen nur `ROLE_USER`, auch zum Anlegen und Ändern.
+
+**Prüffrage:** Ist jede Route des Bestands erfasst? – Ja, alle Routen aus `OwnerController`, `PropertyController`
+und `RentalUnitController` (14) laut `@Route`-Annotationen. Abgleich mit `debug:router` steht noch aus.
